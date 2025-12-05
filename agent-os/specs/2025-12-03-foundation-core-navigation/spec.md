@@ -27,21 +27,41 @@ Establish the core application infrastructure, navigation system, and role-switc
 - Loading state components for async operations
 
 **Role-Based Navigation System**
-- React Context for role state management (Department Admin, Facility Admin, Instructor, Resident Clerk)
+- React Context for role state management (Department Admin, Facility Admin only)
 - Conditional rendering framework based on current user role
 - Role switching mechanism hidden in settings menu (not persistent visible UI)
 - Navigation items that adapt based on role permissions
 - Route protection with role-based access control
 - Consistent URL structure across roles with different content rendering
+- Replicates current product environment with exactly two user roles
 
-**Mock Data Architecture**
-- TypeScript interfaces for all data entities matching UnlockEd database schema
-- Small but comprehensive dataset: 3 facilities, 10-15 programs, 30 residents with proper relationships
-- Data generators for realistic relationships between entities
-- JSON-based storage with proper data consistency validation
-- Interactive relationships: Residents → Program Enrollments → Class Attendance
-- Facility structure: Facilities → Programs → Classes → Instructors
-- Attendance data consistency with enrollment status and class status rules
+**Mock Database Architecture**
+- **Centralized mock database system** in `/src/mock-db/` folder for global accessibility
+- **Table-like file organization**: `facilities.json`, `programs.json`, `residents.json`, `enrollments.json`, `classes.json`, `attendance.json`
+- **Service layer**: MockDatabase service with entity-specific services for easy component access
+- **TypeScript interfaces** for all data entities matching UnlockEd database schema
+- **Small but comprehensive dataset**: 3 facilities, 10-15 programs, 30 residents with fully interactive relationships
+
+**Interactive Data Relationships**
+- **Facilities ↔ Programs** (Many-to-Many via facilities_programs junction table)
+- **Programs ↔ Program Types** (Many-to-Many: Educational, Vocational, Mental_Health_Behavioral, Religious_Faith-Based, Re-Entry, Therapeutic, Life_Skills)
+- **Programs ↔ Credit Types** (Many-to-Many: Completion, Participation, Earned-time, Education)
+- **Programs → Classes** (One-to-Many relationship)
+- **Classes → Class Events** (One-to-Many with recurrence patterns)
+- **Classes ↔ Residents** (Many-to-Many via enrollments)
+- **Class Events ↔ Residents** (Many-to-Many via attendance)
+
+**Business Logic Constraints**
+- **Enrollment Rules**: Class status determines available enrollment statuses (Scheduled: Enrolled/Cancelled only; Active: All statuses)
+- **Capacity Limits**: Programs/classes enforce maximum enrollment restrictions
+- **Attendance Tracking**: Only recorded for active classes with existing enrollments
+- **At-Risk Calculation**: Residents flagged after 3+ unexcused absences following initial attendance
+
+**Data Consistency Validation**
+- **Resident Count Verification**: Total residents across all facilities = 30
+- **Program Enrollment Validation**: Sum of enrollments per program ≤ program capacity
+- **Class Attendance Integrity**: Attendance records must reference existing enrollments
+- **Facility Program Alignment**: Programs offered at facilities must match junction table records
 
 **Component Library Foundation**
 - Reusable UI components following single responsibility principle

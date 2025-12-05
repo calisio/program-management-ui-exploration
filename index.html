@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Program Management UI Exploration - UnlockEd Labs" />
+    <meta name="author" content="UnlockEd Labs" />
+    <meta name="keywords" content="program management, correctional facilities, education" />
+    <title>Program Management Hub | UnlockEd Labs</title>
+
+    <!-- Enforce minimum viewport width for desktop-only application -->
+    <style>
+      @media (max-width: 1023px) {
+        body {
+          overflow: hidden;
+        }
+        body::before {
+          content: "This application requires a minimum screen width of 1024 pixels. Please use a larger screen or maximize your browser window.";
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: #1f2937;
+          color: white;
+          font-family: system-ui, -apple-system, sans-serif;
+          font-size: 18px;
+          text-align: center;
+          padding: 2rem;
+          z-index: 9999;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
