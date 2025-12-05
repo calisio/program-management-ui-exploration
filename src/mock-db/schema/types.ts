@@ -1,63 +1,74 @@
-// User Roles
-export enum UserRole {
-  DEPARTMENT_ADMIN = 'department_admin',
-  FACILITY_ADMIN = 'facility_admin'
+// Funding Types for Programs (from backend/src/models/program.go)
+export enum FundingType {
+  FEDERAL_GRANTS = 'Federal_Grants',
+  STATE_GRANTS = 'State_Grants',
+  NONPROFIT_ORGANIZATIONS = 'Nonprofit_Organizations',
+  EDUCATIONAL_GRANTS = 'Educational_Grants',
+  INMATE_WELFARE_FUNDS = 'Inmate_Welfare_Funds',
+  OTHER = 'Other',
 }
 
-// Program Types
-export enum ProgramType {
-  EDUCATIONAL = 'educational',
-  VOCATIONAL = 'vocational',
-  MENTAL_HEALTH_BEHAVIORAL = 'mental_health_behavioral',
-  RELIGIOUS_FAITH_BASED = 'religious_faith_based',
-  RE_ENTRY = 're_entry',
-  THERAPEUTIC = 'therapeutic',
-  LIFE_SKILLS = 'life_skills'
+// Program Types (from backend/src/models/program.go)
+export enum ProgType {
+  EDUCATIONAL = 'Educational',
+  VOCATIONAL = 'Vocational',
+  MENTAL_HEALTH_BEHAVIORAL = 'Mental_Health_Behavioral',
+  RELIGIOUS_FAITH_BASED = 'Religious_Faith-Based',
+  RE_ENTRY = 'Re-Entry',
+  THERAPEUTIC = 'Therapeutic',
+  LIFE_SKILLS = 'Life_Skills',
 }
 
-// Credit Types
+// Credit Types (from backend/src/models/program.go)
 export enum CreditType {
-  COMPLETION = 'completion',
-  PARTICIPATION = 'participation',
-  EARNED_TIME = 'earned_time',
-  EDUCATION = 'education'
+  COMPLETION = 'Completion',
+  PARTICIPATION = 'Participation',
+  EARNED_TIME = 'Earned-time',
+  EDUCATION = 'Education',
 }
 
-// Class Status
+// Program Class Status (from backend/src/models/program_classes.go)
 export enum ClassStatus {
-  SCHEDULED = 'scheduled',
-  ACTIVE = 'active',
-  CANCELLED = 'cancelled',
-  COMPLETED = 'completed'
+  SCHEDULED = 'Scheduled',
+  ACTIVE = 'Active',
+  CANCELLED = 'Cancelled',
+  COMPLETED = 'Completed',
+  PAUSED = 'Paused',
 }
 
-// Enrollment Status
-export enum EnrollmentStatus {
-  ENROLLED = 'enrolled',
-  COMPLETED = 'completed',
-  DROPPED = 'dropped',
-  SUSPENDED = 'suspended',
-  CANCELLED = 'cancelled'
+// Program Enrollment Status (from backend/src/models/program_classes.go)
+export enum ProgramEnrollmentStatus {
+  ENROLLED = 'Enrolled',
+  ENROLLMENT_CANCELLED = 'EnrollmentCancelled',
+  ENROLLMENT_COMPLETED = 'EnrollmentCompleted',
+  ENROLLMENT_INCOMPLETE_WITHDRAWN = 'EnrollmentIncompleteWithdrawn',
+  ENROLLMENT_INCOMPLETE_DROPPED = 'EnrollmentIncompleteDropped',
+  ENROLLMENT_INCOMPLETE_FAILED_TO_COMPLETE = 'EnrollmentIncompleteFailedToComplete',
+  ENROLLMENT_INCOMPLETE_TRANSFERED = 'EnrollmentIncompleteTransfered',
+  ENROLLMENT_INCOMPLETE_SEGREGATED = 'EnrollmentIncompleteSegregated',
 }
 
-// Attendance Status
-export enum AttendanceStatus {
+// Attendance Status (from backend/src/models/class_event.go)
+export enum Attendance {
   PRESENT = 'present',
   ABSENT_EXCUSED = 'absent_excused',
-  ABSENT_UNEXCUSED = 'absent_unexcused'
+  ABSENT_UNEXCUSED = 'absent_unexcused',
 }
 
-// Performance Levels for Facilities
-export enum PerformanceLevel {
-  HIGH = 'high',
-  MEDIUM = 'medium',
-  LOW = 'low'
+// Common interface for timestamps
+export interface Timestamps {
+  created_at: Date
+  updated_at: Date
+  deleted_at?: Date
 }
 
-// Class Recurrence Patterns
-export enum RecurrencePattern {
-  DAILY = 'daily',
-  WEEKLY = 'weekly',
-  BI_WEEKLY = 'bi_weekly',
-  MONTHLY = 'monthly'
+// Common interface for user tracking
+export interface UserTracking {
+  create_user_id: number
+  update_user_id: number
+}
+
+// Common interface for soft deletes
+export interface SoftDelete {
+  archived_at?: Date
 }

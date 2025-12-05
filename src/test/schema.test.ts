@@ -1,72 +1,73 @@
-import { describe, it, expect } from 'vitest'
 import {
-  Facility,
-  Program,
-  Resident,
-  Class,
-  Enrollment,
   Attendance,
-  UserRole,
-  ProgramType,
-  CreditType,
   ClassStatus,
-  EnrollmentStatus,
-  AttendanceStatus
+  CreditType,
+  FundingType,
+  Program,
+  ProgramClass,
+  ProgramEnrollmentStatus,
+  ProgType,
 } from '@/mock-db/schema'
+import { describe, expect, it } from 'vitest'
 
 describe('Database Schema Tests', () => {
   // Test 1: TypeScript interfaces compile correctly
   describe('TypeScript Interface Compilation', () => {
     it('should compile all interfaces without errors', () => {
       // Test that all interfaces can be instantiated with proper types
-      const mockFacility: Facility = {
+      const mockProgram: Program = {
         id: 1,
-        name: 'Test Facility',
-        capacity: 100,
-        currentEnrollment: 50,
-        performanceLevel: 'High',
-        createdAt: new Date(),
-        updatedAt: new Date()
+        name: 'Test Program',
+        description: 'A test program',
+        funding_type: FundingType.FEDERAL_GRANTS,
+        is_active: true,
+        create_user_id: 1,
+        update_user_id: 1,
+        created_at: new Date(),
+        updated_at: new Date(),
       }
-      expect(mockFacility.id).toBe(1)
-      expect(mockFacility.name).toBe('Test Facility')
+      expect(mockProgram.id).toBe(1)
+      expect(mockProgram.name).toBe('Test Program')
 
-      const mockResident: Resident = {
+      const mockClass: ProgramClass = {
         id: 1,
-        firstName: 'John',
-        lastName: 'Doe',
-        facilityId: 1,
-        enrollmentDate: new Date(),
-        atRisk: false,
-        totalAbsences: 0,
-        createdAt: new Date(),
-        updatedAt: new Date()
+        program_id: 1,
+        facility_id: 1,
+        capacity: BigInt(20),
+        name: 'Test Class',
+        instructor_name: 'John Doe',
+        description: 'A test class',
+        status: ClassStatus.SCHEDULED,
+        start_dt: new Date(),
+        create_user_id: 1,
+        update_user_id: 1,
+        created_at: new Date(),
+        updated_at: new Date(),
       }
-      expect(mockResident.firstName).toBe('John')
-      expect(mockResident.lastName).toBe('Doe')
+      expect(mockClass.id).toBe(1)
+      expect(mockClass.name).toBe('Test Class')
     })
 
     it('should enforce enum types correctly', () => {
-      expect(UserRole.DEPARTMENT_ADMIN).toBeDefined()
-      expect(UserRole.FACILITY_ADMIN).toBeDefined()
+      expect(FundingType.FEDERAL_GRANTS).toBeDefined()
+      expect(FundingType.STATE_GRANTS).toBeDefined()
 
-      expect(ProgramType.EDUCATIONAL).toBeDefined()
-      expect(ProgramType.VOCATIONAL).toBeDefined()
-      expect(ProgramType.MENTAL_HEALTH_BEHAVIORAL).toBeDefined()
+      expect(ProgType.EDUCATIONAL).toBeDefined()
+      expect(ProgType.VOCATIONAL).toBeDefined()
+      expect(ProgType.MENTAL_HEALTH_BEHAVIORAL).toBeDefined()
 
       expect(ClassStatus.SCHEDULED).toBeDefined()
       expect(ClassStatus.ACTIVE).toBeDefined()
       expect(ClassStatus.CANCELLED).toBeDefined()
       expect(ClassStatus.COMPLETED).toBeDefined()
 
-      expect(EnrollmentStatus.ENROLLED).toBeDefined()
-      expect(EnrollmentStatus.COMPLETED).toBeDefined()
-      expect(EnrollmentStatus.DROPPED).toBeDefined()
-      expect(EnrollmentStatus.SUSPENDED).toBeDefined()
+      expect(ProgramEnrollmentStatus.ENROLLED).toBeDefined()
+      expect(ProgramEnrollmentStatus.ENROLLMENT_COMPLETED).toBeDefined()
+      expect(ProgramEnrollmentStatus.ENROLLMENT_CANCELLED).toBeDefined()
 
-      expect(AttendanceStatus.PRESENT).toBeDefined()
-      expect(AttendanceStatus.ABSENT_EXCUSED).toBeDefined()
-      expect(AttendanceStatus.ABSENT_UNEXCUSED).toBeDefined()
+      expect(Attendance.PRESENT).toBeDefined()
+      expect(Attendance.ABSENT_EXCUSED).toBeDefined()
+      expect(Attendance.ABSENT_UNEXCUSED).toBeDefined()
     })
   })
 
@@ -78,7 +79,7 @@ describe('Database Schema Tests', () => {
         id: 1,
         name: 'Test Facility',
         capacity: 100,
-        currentEnrollment: 50
+        currentEnrollment: 50,
       }
 
       // Basic validation logic test
@@ -90,13 +91,19 @@ describe('Database Schema Tests', () => {
     it('should validate enrollment status rules', () => {
       // Test business rule: Scheduled classes can only have Enrolled or Cancelled status
       const scheduledClassEnrollments = [
-        { status: EnrollmentStatus.ENROLLED, classStatus: ClassStatus.SCHEDULED },
-        { status: EnrollmentStatus.CANCELLED, classStatus: ClassStatus.SCHEDULED }
+        { enrollment_status: ProgramEnrollmentStatus.ENROLLED, classStatus: ClassStatus.SCHEDULED },
+        {
+          enrollment_status: ProgramEnrollmentStatus.ENROLLMENT_CANCELLED,
+          classStatus: ClassStatus.SCHEDULED,
+        },
       ]
 
-      scheduledClassEnrollments.forEach(enrollment => {
-        const validStatuses = [EnrollmentStatus.ENROLLED, EnrollmentStatus.CANCELLED]
-        expect(validStatuses).toContain(enrollment.status)
+      scheduledClassEnrollments.forEach((enrollment) => {
+        const validStatuses = [
+          ProgramEnrollmentStatus.ENROLLED,
+          ProgramEnrollmentStatus.ENROLLMENT_CANCELLED,
+        ]
+        expect(validStatuses).toContain(enrollment.enrollment_status)
       })
     })
 
@@ -107,13 +114,13 @@ describe('Database Schema Tests', () => {
       const notAtRiskResident = {
         id: 1,
         unexcusedAbsences: 2,
-        expectedAtRisk: false
+        expectedAtRisk: false,
       }
 
       const atRiskResident = {
         id: 2,
         unexcusedAbsences: 4,
-        expectedAtRisk: true
+        expectedAtRisk: true,
       }
 
       expect(notAtRiskResident.unexcusedAbsences).toBeLessThan(atRiskThreshold)
@@ -134,11 +141,11 @@ describe('Database Schema Tests', () => {
       const facilityProgramJunction = [
         { facilityId: 1, programId: 1 },
         { facilityId: 1, programId: 2 },
-        { facilityId: 2, programId: 1 }
+        { facilityId: 2, programId: 1 },
       ]
 
       // Test that junction table entries are properly structured
-      facilityProgramJunction.forEach(junction => {
+      facilityProgramJunction.forEach((junction) => {
         expect(junction).toHaveProperty('facilityId')
         expect(junction).toHaveProperty('programId')
         expect(typeof junction.facilityId).toBe('number')
@@ -150,7 +157,7 @@ describe('Database Schema Tests', () => {
       const classEnrollment = {
         classId: 1,
         residentId: 1,
-        enrollmentId: 1
+        enrollmentId: 1,
       }
 
       expect(classEnrollment).toHaveProperty('classId')
@@ -166,24 +173,26 @@ describe('Database Schema Tests', () => {
         id: 1,
         name: 'Test Program',
         capacity: 20,
-        currentEnrollments: 15
+        currentEnrollments: 15,
       }
 
       const newEnrollmentAttempt = 5 // Attempting to add 5 more enrollments
 
-      expect(program.currentEnrollments + newEnrollmentAttempt).toBeLessThanOrEqual(program.capacity)
+      expect(program.currentEnrollments + newEnrollmentAttempt).toBeLessThanOrEqual(
+        program.capacity
+      )
     })
 
     it('should enforce attendance tracking rules', () => {
       // Test that attendance can only be recorded for active classes with existing enrollments
       const activeClass = {
         id: 1,
-        status: ClassStatus.ACTIVE
+        status: ClassStatus.ACTIVE,
       }
 
       const scheduledClass = {
         id: 2,
-        status: ClassStatus.SCHEDULED
+        status: ClassStatus.SCHEDULED,
       }
 
       expect(activeClass.status).toBe(ClassStatus.ACTIVE)
@@ -199,10 +208,10 @@ describe('Database Schema Tests', () => {
         CreditType.COMPLETION,
         CreditType.PARTICIPATION,
         CreditType.EARNED_TIME,
-        CreditType.EDUCATION
+        CreditType.EDUCATION,
       ]
 
-      validCreditTypes.forEach(creditType => {
+      validCreditTypes.forEach((creditType) => {
         expect(Object.values(CreditType)).toContain(creditType)
       })
     })
@@ -215,7 +224,7 @@ describe('Database Schema Tests', () => {
       const facilityResidents = [
         { facilityId: 1, count: 10 },
         { facilityId: 2, count: 12 },
-        { facilityId: 3, count: 8 }
+        { facilityId: 3, count: 8 },
       ]
 
       const totalResidents = facilityResidents.reduce((sum, facility) => sum + facility.count, 0)
@@ -226,29 +235,29 @@ describe('Database Schema Tests', () => {
       const programs = [
         { id: 1, name: 'Program 1', capacity: 10, currentEnrollments: 8 },
         { id: 2, name: 'Program 2', capacity: 15, currentEnrollments: 15 },
-        { id: 3, name: 'Program 3', capacity: 20, currentEnrollments: 18 }
+        { id: 3, name: 'Program 3', capacity: 20, currentEnrollments: 18 },
       ]
 
-      programs.forEach(program => {
+      programs.forEach((program) => {
         expect(program.currentEnrollments).toBeLessThanOrEqual(program.capacity)
       })
     })
 
     it('should verify class attendance integrity', () => {
       const enrollments = [
-        { id: 1, classId: 1, residentId: 1 },
-        { id: 2, classId: 1, residentId: 2 },
-        { id: 3, classId: 2, residentId: 1 }
+        { id: 1, class_id: 1, user_id: 1 },
+        { id: 2, class_id: 1, user_id: 2 },
+        { id: 3, class_id: 2, user_id: 1 },
       ]
 
       const attendanceRecords = [
-        { id: 1, enrollmentId: 1, status: AttendanceStatus.PRESENT },
-        { id: 2, enrollmentId: 2, status: AttendanceStatus.ABSENT_EXCUSED }
+        { id: 1, enrollment_id: 1, attendance_status: Attendance.PRESENT },
+        { id: 2, enrollment_id: 2, attendance_status: Attendance.ABSENT_EXCUSED },
       ]
 
       // All attendance records must reference existing enrollments
-      attendanceRecords.forEach(attendance => {
-        const existsEnrollment = enrollments.some(e => e.id === attendance.enrollmentId)
+      attendanceRecords.forEach((attendance) => {
+        const existsEnrollment = enrollments.some((e) => e.id === attendance.enrollment_id)
         expect(existsEnrollment).toBe(true)
       })
     })
@@ -257,26 +266,26 @@ describe('Database Schema Tests', () => {
       const facilities = [
         { id: 1, name: 'Facility 1' },
         { id: 2, name: 'Facility 2' },
-        { id: 3, name: 'Facility 3' }
+        { id: 3, name: 'Facility 3' },
       ]
 
       const programs = [
         { id: 1, name: 'Program 1' },
         { id: 2, name: 'Program 2' },
-        { id: 3, name: 'Program 3' }
+        { id: 3, name: 'Program 3' },
       ]
 
       const facilityProgramJunction = [
         { facilityId: 1, programId: 1 },
         { facilityId: 1, programId: 2 },
         { facilityId: 2, programId: 1 },
-        { facilityId: 3, programId: 3 }
+        { facilityId: 3, programId: 3 },
       ]
 
       // Verify junction table entries reference valid facilities and programs
-      facilityProgramJunction.forEach(junction => {
-        const validFacility = facilities.some(f => f.id === junction.facilityId)
-        const validProgram = programs.some(p => p.id === junction.programId)
+      facilityProgramJunction.forEach((junction) => {
+        const validFacility = facilities.some((f) => f.id === junction.facilityId)
+        const validProgram = programs.some((p) => p.id === junction.programId)
 
         expect(validFacility).toBe(true)
         expect(validProgram).toBe(true)

@@ -1,54 +1,71 @@
 // Export all types and enums
 export * from './types'
 
-// Export all entity interfaces
-export * from './facility'
-export * from './program'
-export * from './resident'
-export * from './class'
-export * from './enrollment'
-export * from './attendance'
+// Export all entity interfaces from the actual UnlockEd product
+export * from './programs'
+export * from './program-types'
+export * from './program-credit-types'
+export * from './facilities-programs'
+export * from './program-classes'
+export * from './program-class-enrollments'
+export * from './program-class-events'
+export * from './program-class-event-overrides'
+export * from './program-class-event-attendance'
+export * from './program-completions'
+export * from './program-classes-history'
 
 // Re-export commonly used interfaces for convenience
-export type {
-  Facility,
-  FacilitySummary,
-  FacilityWithStats
-} from './facility'
+export type { Program, ProgramSummary, ProgramWithDetails } from './programs'
+
+export type { ProgramType, ProgramTypeKey, CreateProgramType } from './program-types'
 
 export type {
-  Program,
-  ProgramSummary,
-  ProgramWithStats,
-  ProgramTypeDefinition,
-  CreditTypeDefinition
-} from './program'
+  ProgramCreditType,
+  ProgramCreditTypeKey,
+  CreateProgramCreditType,
+} from './program-credit-types'
 
 export type {
-  Resident,
-  ResidentSummary,
-  ResidentWithDetails
-} from './resident'
+  FacilityProgram,
+  FacilityProgramKey,
+  CreateFacilityProgram,
+} from './facilities-programs'
+
+export type { ProgramClass, ProgramClassSummary, ProgramClassWithDetails } from './program-classes'
 
 export type {
-  Class,
-  ClassSummary,
-  ClassWithStats
-} from './class'
+  ProgramClassEnrollment,
+  ProgramClassEnrollmentSummary,
+  ProgramClassEnrollmentWithDetails,
+} from './program-class-enrollments'
 
 export type {
-  Enrollment,
-  EnrollmentSummary,
-  EnrollmentWithDetails,
-  EnrollmentStatusRule,
-  EnrollmentMetrics
-} from './enrollment'
+  ProgramClassEvent,
+  ProgramClassEventSummary,
+  ProgramClassEventWithDetails,
+} from './program-class-events'
 
 export type {
-  Attendance,
-  AttendanceSummary,
-  AttendanceWithDetails,
-  ClassEvent,
-  AttendanceMetrics,
-  FacilityAttendanceSummary
-} from './attendance'
+  ProgramClassEventOverride,
+  ProgramClassEventOverrideSummary,
+  ProgramClassEventOverrideWithDetails,
+} from './program-class-event-overrides'
+
+export type {
+  ProgramClassEventAttendance,
+  ProgramClassEventAttendanceKey,
+  ProgramClassEventAttendanceSummary,
+  ProgramClassEventAttendanceWithDetails,
+} from './program-class-event-attendance'
+
+export type {
+  ProgramCompletion,
+  ProgramCompletionSummary,
+  ProgramCompletionWithDetails,
+} from './program-completions'
+
+export type {
+  ProgramClassesHistory,
+  ProgramClassesHistorySummary,
+  ProgramClassesHistoryWithDetails,
+} from './program-classes-history'
