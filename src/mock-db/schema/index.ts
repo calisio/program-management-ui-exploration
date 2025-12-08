@@ -2,6 +2,8 @@
 export * from './types'
 
 // Export all entity interfaces from the actual UnlockEd product
+export * from './facilities'
+export * from './users'
 export * from './programs'
 export * from './program-types'
 export * from './program-credit-types'
@@ -15,6 +17,18 @@ export * from './program-completions'
 export * from './program-classes-history'
 
 // Re-export commonly used interfaces for convenience
+export type { Facility, FacilitySummary, FacilityWithDetails, CreateFacility } from './facilities'
+
+export type {
+  User,
+  UserSummary,
+  UserWithDetails,
+  CreateUser,
+  UserRole,
+  Resident,
+  ResidentSummary
+} from './users'
+
 export type { Program, ProgramSummary, ProgramWithDetails } from './programs'
 
 export type { ProgramType, ProgramTypeKey, CreateProgramType } from './program-types'

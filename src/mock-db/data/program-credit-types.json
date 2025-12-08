@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "credit_type": "Completion",
+    "description": "Program completion credit",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "credit_type": "Participation",
+    "description": "Participation-based credit",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "credit_type": "Earned-time",
+    "description": "Sentence reduction credit",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "credit_type": "Education",
+    "description": "Educational achievement credit",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  }
+]

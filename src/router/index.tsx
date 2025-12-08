@@ -9,7 +9,6 @@ const Dashboard = React.lazy(() => import('../pages/Dashboard').then(module => (
 const Programs = React.lazy(() => import('../pages/Programs').then(module => ({ default: module.Programs })))
 const Classes = React.lazy(() => import('../pages/Classes').then(module => ({ default: module.Classes })))
 const Residents = React.lazy(() => import('../pages/Residents').then(module => ({ default: module.Residents })))
-const Settings = React.lazy(() => import('../pages/Settings').then(module => ({ default: module.Settings })))
 
 // Loading component for lazy loaded routes
 const LoadingSpinner = () => (
@@ -65,14 +64,6 @@ const router = createBrowserRouter([
         element: (
           <Suspense fallback={<LoadingSpinner />}>
             <Residents />
-          </Suspense>
-        ),
-      },
-      {
-        path: 'settings',
-        element: (
-          <Suspense fallback={<LoadingSpinner />}>
-            <Settings />
           </Suspense>
         ),
       },

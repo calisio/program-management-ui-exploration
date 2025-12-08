@@ -448,8 +448,7 @@ Implementation Phase: Foundation infrastructure and core navigation system
     - Test Programs page lists programs correctly
     - Test Classes page shows class schedules
     - Test Residents page displays resident data
-    - Test Settings page contains role switcher
-  - [ ] 10.2 Create Dashboard page
+      - [ ] 10.2 Create Dashboard page
     - Create `src/pages/Dashboard.tsx`
     - Add role-specific dashboard widgets
     - Implement summary statistics
@@ -473,13 +472,7 @@ Implementation Phase: Foundation infrastructure and core navigation system
     - Show enrollment status
     - Add at-risk flagging
     - Implement search and filtering
-  - [ ] 10.6 Create Settings page with role switcher
-    - Create `src/pages/Settings.tsx`
-    - Add hidden role switching functionality
-    - Include application settings
-    - Add user preferences section
-    - Implement role confirmation dialog
-  - [ ] 10.7 Ensure page tests pass
+    - [ ] 10.7 Ensure page tests pass
     - Run only the 3-5 tests written in 10.1
     - Verify all pages render correctly
     - Verify role-based content works

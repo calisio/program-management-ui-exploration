@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Potosi Correctional Facility",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Farmington Correctional Facility",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Algoa Correctional Facility",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  }
+]

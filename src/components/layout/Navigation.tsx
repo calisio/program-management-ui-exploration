@@ -5,7 +5,6 @@ import {
   CalendarIcon,
   BookOpenIcon,
   UsersIcon,
-  CogIcon,
 } from '@heroicons/react/24/outline'
 import { useUserRole } from '@/contexts/UserRoleContext'
 
@@ -46,12 +45,6 @@ export const Navigation = () => {
       icon: UsersIcon,
       requiredRole: 'both',
     },
-    {
-      path: '/settings',
-      label: 'Settings',
-      icon: CogIcon,
-      requiredRole: 'both',
-    },
   ]
 
   // Filter nav items based on user role
@@ -81,8 +74,8 @@ export const Navigation = () => {
             className={({ isActive: linkActive }) =>
               `flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                 linkActive || isActive
-                  ? 'bg-primary text-primary-content'
-                  : 'text-base-content/70 hover:text-base-content hover:bg-base-200'
+                  ? 'bg-primary text-primary-content font-black'
+                  : 'text-base-content/60 hover:text-base-content hover:bg-base-200 font-medium'
               }`
             }
           >

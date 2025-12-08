@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "name": "Alcoholics Anonymous",
+    "description": "A 12-step program for alcohol addiction recovery and peer support",
+    "capacity": 20,
+    "min_credit_hours": 2,
+    "max_credit_hours": 4,
+    "funding_type": "Nonprofit_Organizations",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 2,
+    "name": "Anger Management",
+    "description": "Cognitive-behavioral therapy program for emotional regulation and conflict resolution",
+    "capacity": 15,
+    "min_credit_hours": 3,
+    "max_credit_hours": 6,
+    "funding_type": "State_Grants",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 3,
+    "name": "Spanish as a Second Language",
+    "description": "Basic Spanish language skills for communication and cultural understanding",
+    "capacity": 25,
+    "min_credit_hours": 4,
+    "max_credit_hours": 8,
+    "funding_type": "Educational_Grants",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 4,
+    "name": "Robotics and Automation",
+    "description": "Introduction to robotics, programming, and modern manufacturing technology",
+    "capacity": 12,
+    "min_credit_hours": 6,
+    "max_credit_hours": 12,
+    "funding_type": "Federal_Grants",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  },
+  {
+    "id": 5,
+    "name": "GED Preparation",
+    "description": "Comprehensive academic preparation for high school equivalency testing",
+    "capacity": 30,
+    "min_credit_hours": 8,
+    "max_credit_hours": 16,
+    "funding_type": "Educational_Grants",
+    "created_at": "2024-01-15T09:00:00Z",
+    "updated_at": "2024-01-15T09:00:00Z"
+  }
+]

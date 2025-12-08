@@ -48,70 +48,57 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         // UnlockEd brand colors
-        "unlocked-blue": {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          200: "#bfdbfe",
-          300: "#93c5fd",
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-          800: "#1e40af",
-          900: "#1e3a8a",
-          950: "#172554",
+        "unlocked-primary": {
+          50: "#FEF9E6",
+          100: "#FEF1CC",
+          200: "#FDE39B",
+          300: "#FCD45F",
+          400: "#FBC222",
+          500: "#F1B51C",
+          600: "#D49A16",
+          700: "#B17E11",
+          800: "#8E640D",
+          900: "#6F4E09",
+          950: "#453105",
+        },
+        "unlocked-secondary": {
+          50: "#F3F7EC",
+          100: "#E7F0D7",
+          200: "#D0E5B1",
+          300: "#B3D68C",
+          400: "#8FC267",
+          500: "#556830",
+          600: "#4A5A28",
+          700: "#3F4C22",
+          800: "#343E1C",
+          900: "#2A3116",
+          950: "#1A1F0E",
+        },
+        "unlocked-accent": {
+          50: "#E8EDE4",
+          100: "#D4DDD0",
+          200: "#B8C7B3",
+          300: "#96B08E",
+          400: "#73976B",
+          500: "#203622",
+          600: "#1C2F1E",
+          700: "#18271A",
+          800: "#141F16",
+          900: "#101812",
+          950: "#0A0E09",
         },
         "unlocked-gray": {
-          50: "#f9fafb",
-          100: "#f3f4f6",
-          200: "#e5e7eb",
-          300: "#d1d5db",
-          400: "#9ca3af",
-          500: "#6b7280",
-          600: "#4b5563",
-          700: "#374151",
-          800: "#1f2937",
-          900: "#111827",
-          950: "#030712",
-        },
-        "unlocked-green": {
-          50: "#f0fdf4",
-          100: "#dcfce7",
-          200: "#bbf7d0",
-          300: "#86efac",
-          400: "#4ade80",
-          500: "#22c55e",
-          600: "#16a34a",
-          700: "#15803d",
-          800: "#166534",
-          900: "#14532d",
-          950: "#052e16",
-        },
-        "unlocked-amber": {
-          50: "#fffbeb",
-          100: "#fef3c7",
-          200: "#fde68a",
-          300: "#fcd34d",
-          400: "#fbbf24",
-          500: "#f59e0b",
-          600: "#d97706",
-          700: "#b45309",
-          800: "#92400e",
-          900: "#78350f",
-          950: "#451a03",
-        },
-        "unlocked-red": {
-          50: "#fef2f2",
-          100: "#fee2e2",
-          200: "#fecaca",
-          300: "#fca5a5",
-          400: "#f87171",
-          500: "#ef4444",
-          600: "#dc2626",
-          700: "#b91c1c",
-          800: "#991b1b",
-          900: "#7f1d1d",
-          950: "#450a0a",
+          50: "#E2E2E7",
+          100: "#D0D0D8",
+          200: "#B8B8C4",
+          300: "#9C9CAA",
+          400: "#7C7C8C",
+          500: "#5C5C6E",
+          600: "#4A4A5C",
+          700: "#38384A",
+          800: "#262638",
+          900: "#181828",
+          950: "#0E0E1A",
         },
       },
       borderRadius: {
@@ -143,37 +130,34 @@ export default {
     themes: [
       {
         unlocked: {
-          "primary": "#2563eb", // unlocked-blue-600
-          "primary-focus": "#1d4ed8", // unlocked-blue-700
+          "primary": "#000000",
+          "primary-focus": "#000000",
           "primary-content": "#ffffff",
 
-          "secondary": "#6b7280", // unlocked-gray-500
-          "secondary-focus": "#4b5563", // unlocked-gray-600
-          "secondary-content": "#ffffff",
+          "secondary": "#ffffff",
+          "secondary-focus": "#ffffff",
+          "secondary-content": "#000000",
 
-          "accent": "#3b82f6", // unlocked-blue-500
-          "accent-focus": "#2563eb", // unlocked-blue-600
+          "accent": "#000000",
+          "accent-focus": "#000000",
           "accent-content": "#ffffff",
 
-          "neutral": "#374151", // unlocked-gray-700
-          "neutral-focus": "#1f2937", // unlocked-gray-800
+          "neutral": "#000000",
+          "neutral-focus": "#000000",
           "neutral-content": "#ffffff",
 
           "base-100": "#ffffff",
-          "base-200": "#f9fafb", // unlocked-gray-50
-          "base-300": "#f3f4f6", // unlocked-gray-100
-          "base-content": "#111827", // unlocked-gray-900
+          "base-200": "#f8f8f8",
+          "base-300": "#f0f0f0",
+          "base-content": "#000000",
 
-          "info": "#3b82f6", // unlocked-blue-500
-          "success": "#22c55e", // unlocked-green-500
-          "warning": "#f59e0b", // unlocked-amber-500
-          "error": "#ef4444", // unlocked-red-500
+          "info": "#000000",
+          "success": "#000000",
+          "warning": "#000000",
+          "error": "#000000",
         },
       },
-      "light",
-      "dark",
     ],
-    darkTheme: "dark",
     base: true,
     styled: true,
     utils: true,

@@ -23,7 +23,6 @@ const TestLayout: React.FC = () => {
       React.createElement('a', { key: 'programs', href: '/programs' }, 'Programs'),
       React.createElement('a', { key: 'classes', href: '/classes' }, 'Classes'),
       React.createElement('a', { key: 'residents', href: '/residents' }, 'Residents'),
-      React.createElement('a', { key: 'settings', href: '/settings' }, 'Settings'),
     ]),
     React.createElement('main', { key: 'main' },
       React.createElement(TestPage, { title: 'Main Page' })
@@ -84,7 +83,6 @@ describe('Dependency Configuration Tests', () => {
             { path: 'programs', element: React.createElement(TestPage, { title: 'Programs Page' }) },
             { path: 'classes', element: React.createElement(TestPage, { title: 'Classes Page' }) },
             { path: 'residents', element: React.createElement(TestPage, { title: 'Residents Page' }) },
-            { path: 'settings', element: React.createElement(TestPage, { title: 'Settings Page' }) },
           ],
         },
       ], { initialEntries: ['/'] })
@@ -97,7 +95,6 @@ describe('Dependency Configuration Tests', () => {
       expect(screen.getByText('Programs')).toBeInTheDocument()
       expect(screen.getByText('Classes')).toBeInTheDocument()
       expect(screen.getByText('Residents')).toBeInTheDocument()
-      expect(screen.getByText('Settings')).toBeInTheDocument()
     })
 
     it('should handle different initial routes', async () => {

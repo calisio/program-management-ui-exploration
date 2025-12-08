@@ -19,33 +19,41 @@ export const AppLayout = () => {
       <div className="flex">
         {/* Sidebar with navigation */}
         <aside className="w-48 bg-base-100 min-h-screen border-r border-base-300">
-          <div className="p-4">
-            <h2 className="text-lg font-bold text-base-content mb-6">Program Management</h2>
+          <div className="p-4 h-full flex flex-col">
+            <div className="flex-1">
+              <h2 className="text-lg font-bold text-base-content mb-6">Program Management</h2>
 
-            {/* Navigation menu */}
-            <Navigation />
+              {/* Navigation menu */}
+              <Navigation />
+            </div>
 
-            {/* Role display for testing */}
-            <div className="mt-6 p-3 bg-primary/10 rounded-lg border border-primary/20">
-              <p className="text-xs font-semibold text-primary mb-2">Current Role:</p>
-              <p className="text-sm font-bold text-primary">{userRole}</p>
-              <div className="mt-3 space-y-1">
-                <button
-                  onClick={() => switchRole('Department Admin')}
-                  className={`btn btn-xs w-full ${
-                    userRole === 'Department Admin' ? 'btn-primary' : 'btn-ghost'
-                  }`}
-                >
-                  Dept Admin
-                </button>
-                <button
-                  onClick={() => switchRole('Facility Admin')}
-                  className={`btn btn-xs w-full ${
-                    userRole === 'Facility Admin' ? 'btn-primary' : 'btn-ghost'
-                  }`}
-                >
-                  Facility Admin
-                </button>
+            {/* Role display for testing - sticky at bottom */}
+            <div className="sticky bottom-0 pt-4 pb-2 bg-base-100">
+              <div className="p-3 border border-base-300">
+                <p className="text-xs font-semibold mb-2">Current Role:</p>
+                <p className="text-sm font-black">{userRole}</p>
+                <div className="mt-3 space-y-1">
+                  <button
+                    onClick={() => switchRole('Department Admin')}
+                    className={`btn btn-xs w-full ${
+                      userRole === 'Department Admin'
+                        ? 'bg-primary text-primary-content font-black'
+                        : 'btn-ghost'
+                    }`}
+                  >
+                    Dept Admin
+                  </button>
+                  <button
+                    onClick={() => switchRole('Facility Admin')}
+                    className={`btn btn-xs w-full ${
+                      userRole === 'Facility Admin'
+                        ? 'bg-primary text-primary-content font-black'
+                        : 'btn-ghost'
+                    }`}
+                  >
+                    Facility Admin
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -55,18 +63,16 @@ export const AppLayout = () => {
         <main className="flex-1">
           {/* Header will be added in later task groups */}
           <header className="bg-base-100 border-b border-base-300 h-16 flex items-center justify-between px-6">
-            <h1 className="text-xl font-semibold text-base-content">Program Management Hub</h1>
+            <h1 className="text-xl font-black">Program Management Hub</h1>
 
             {/* Role indicator in header */}
             <div className="flex items-center space-x-3">
               <div className="text-right">
                 <p className="text-xs text-base-content/60">Logged in as:</p>
-                <p className="text-sm font-semibold text-base-content">{userRole}</p>
+                <p className="text-sm font-semibold">{userRole}</p>
               </div>
               <div
-                className={`w-3 h-3 rounded-full ${
-                  userRole === 'Department Admin' ? 'bg-success' : 'bg-warning'
-                }`}
+                className={`w-3 h-3 rounded-full bg-black`}
               ></div>
             </div>
           </header>
