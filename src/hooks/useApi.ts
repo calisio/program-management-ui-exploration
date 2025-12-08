@@ -1,11 +1,11 @@
-import useSWR, { SWRConfig } from 'swr'
-import { fetcher, apiClient, ApiResponse, ApiError } from '@/lib/fetcher'
+import { apiClient, ApiError, ApiResponse, fetcher } from '@/lib/fetcher'
+import useSWR from 'swr'
 
 // Generic hook for GET requests
 export function useApi<T>(endpoint: string | null, params?: Record<string, string>) {
   const { data, error, isLoading, mutate } = useSWR<ApiResponse<T>, ApiError>(
     endpoint ? [endpoint, params] : null,
-    () => endpoint ? apiClient.get(endpoint, params) : Promise.resolve(null),
+    () => (endpoint ? apiClient.get(endpoint, params) : Promise.resolve(null)),
     {
       suspense: false,
       revalidateOnMount: true,
@@ -56,7 +56,7 @@ export function usePaginatedApi<T>(
 export function useResource<T>(endpoint: string | null) {
   const { data, error, isLoading, mutate } = useSWR<T, ApiError>(
     endpoint,
-    () => endpoint ? apiClient.get(endpoint) : Promise.resolve(null),
+    () => (endpoint ? apiClient.get(endpoint) : Promise.resolve(null)),
     {
       revalidateOnFocus: false,
     }
@@ -93,14 +93,10 @@ export function useApiMutation() {
 
 // Health check hook
 export function useHealthCheck() {
-  const { data, error, isLoading } = useSWR(
-    '/api/health',
-    fetcher,
-    {
-      revalidateInterval: 60000, // Check every minute
-      errorRetryCount: 1,
-    }
-  )
+  const { data, error, isLoading } = useSWR('/api/health', fetcher, {
+    revalidateInterval: 60000, // Check every minute
+    errorRetryCount: 1,
+  })
 
   return {
     isHealthy: !error && data,
